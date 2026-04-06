@@ -1,21 +1,23 @@
 class ApplicationController < ActionController::Base
+  protect_from_forgery with: :exception
+
+  before_action :set_csrf_cookie
+  before_action :authenticate_user!
+
+  include Pundit::Authorization
+
+  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
 
-  before_action :set_current_request_details
-  before_action :authenticate
-
   private
-    def authenticate
-      if session_record = Session.find_by_id(cookies.signed[:session_token])
-        Current.session = session_record
-      else
-        redirect_to sign_in_path
-      end
+    def set_csrf_cookie
+      cookies['CSRF-TOKEN'] = form_authenticity_token
     end
 
-    def set_current_request_details
-      Current.user_agent = request.user_agent
-      Current.ip_address = request.ip
+    def user_not_authorized
+      flash[:alert] = "Вы не авторизованы для выполнения этого действия."
+      redirect_to(request.referrer || root_path)
     end
 end

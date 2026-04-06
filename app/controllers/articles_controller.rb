@@ -3,11 +3,13 @@ class ArticlesController < ApplicationController
 
   # GET /articles or /articles.json
   def index
-    @articles = Article.all
+    @articles = policy_scope(Article)
+    authorize @articles
   end
 
   # GET /articles/1 or /articles/1.json
   def show
+    authorize @article
   end
 
   # GET /articles/new
@@ -22,6 +24,8 @@ class ArticlesController < ApplicationController
   # POST /articles or /articles.json
   def create
     @article = Article.new(article_params)
+    @article.author = current_user
+    authorize @article
 
     respond_to do |format|
       if @article.save
@@ -36,6 +40,8 @@ class ArticlesController < ApplicationController
 
   # PATCH/PUT /articles/1 or /articles/1.json
   def update
+    authorize @article
+
     respond_to do |format|
       if @article.update(article_params)
         format.html { redirect_to @article, notice: "Article was successfully updated.", status: :see_other }
@@ -49,6 +55,7 @@ class ArticlesController < ApplicationController
 
   # DELETE /articles/1 or /articles/1.json
   def destroy
+    authorize @article
     @article.destroy!
 
     respond_to do |format|
@@ -65,6 +72,6 @@ class ArticlesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def article_params
-      params.expect(article: [ :title, :text, :status ]).with_defaults(author_id: Current.user.id)
+      params.require(:article).permit(policy(@article).permitted_attributes)
     end
 end

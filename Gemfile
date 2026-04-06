@@ -23,6 +23,8 @@ gem "bcrypt", "~> 3.1.7"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data"
 
+gem "devise", "~> 4.9.4"
+gem 'pundit', '~>2.4'
 gem "image_processing", "~> 1.2"
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
@@ -63,5 +65,3 @@ group :test do
   gem "capybara"
   #gem "selenium-webdriver"
 end
-
-gem "authentication-zero", "~> 4.0"

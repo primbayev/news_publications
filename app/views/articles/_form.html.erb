@@ -25,3 +25,9 @@
     <%= form.submit %>
   </div>
 <% end %>
+
+<%= button_to(
+  "Отклонить",
+  destroy_user_session_path,
+  method: :delete
+) %>
