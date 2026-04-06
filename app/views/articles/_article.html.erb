@@ -1,27 +1,22 @@
 <div id="<%= dom_id article %>">
   <p>
-    <strong>Title:</strong>
+    <strong>Загаловок:</strong>
     <%= article.title %>
   </p>
 
   <p>
-    <strong>Text:</strong>
+    <strong>Текст:</strong>
     <%= article.text %>
   </p>
 
   <p>
-    <strong>Status:</strong>
+    <strong>Статус:</strong>
     <%= article.status %>
   </p>
 
   <p>
-    <strong>User:</strong>
-    <%= article.user_id %>
-  </p>
-
-  <p>
-    <strong>Comment:</strong>
-    <%= article.comment_id %>
+    <strong>Автор: </strong>
+    <%= article.author.email %>
   </p>
 
 </div>

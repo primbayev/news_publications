@@ -65,6 +65,6 @@ class ArticlesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def article_params
-      params.expect(article: [ :title, :text, :status, :user_id, :comment_id ])
+      params.expect(article: [ :title, :text, :status ]).with_defaults(author_id: Current.user.id)
     end
 end
