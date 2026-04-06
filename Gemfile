@@ -65,4 +65,3 @@ group :test do
 end
 
 gem "authentication-zero", "~> 4.0"
-gem 'the_role', '~> 3.0.0'
