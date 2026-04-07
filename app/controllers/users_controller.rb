@@ -18,7 +18,7 @@ class UsersController < ApplicationController
     authorize @user
 
     if @user.save
-      redirect_to @user, notice: "User was successfully created."
+      redirect_to show_user_path(@user), notice: "User was successfully created."
     else
       render :new
     end
@@ -35,7 +35,7 @@ class UsersController < ApplicationController
     authorize @user
 
     if @user.update(user_params)
-      redirect_to @user, notice: "User was successfully updated."
+      redirect_to show_user_path(@user), notice: "User was successfully updated."
     else
       render :edit
     end
@@ -45,7 +45,7 @@ class UsersController < ApplicationController
     authorize @user
     @user.destroy!
 
-    redirect_to users_path, notice: "User was successfully deleted."
+    redirect_to all_users_path, notice: "User was successfully deleted."
   end
 
   private
