@@ -27,6 +27,12 @@
   </div>
 
   <div>
+    <%= form.label :role, style: "display: block" %>
+    <%= form.select :role, 
+    User.roles.keys.map { |role| [I18n.t("activerecord.attributes.users.roles.#{role}"), role] } %>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>

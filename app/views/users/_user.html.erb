@@ -4,4 +4,9 @@
     <%= user.email %>
   </p>
 
+  <p>
+    <strong>Роль:</strong>
+    <%= I18n.t("activerecord.attributes.users.roles.#{user.role}") %>
+  </p>
+
 </div>
