@@ -11,12 +11,24 @@
 
   <p>
     <strong>Статус:</strong>
-    <%= article.status %>
+    <%= article.human_status %>
   </p>
+
+  <% unless params[:controller] == "home" %>
+    <div>
+      <strong>Комментарий Модератора:</strong>
+      <%= article.comment %>
+    </div>
+  <% end %>
 
   <p>
     <strong>Автор: </strong>
-    <%= article.author.email %>
+    <%= article.user.email %>
+  </p>
+
+  <p>
+    <strong>Дата публикации: </strong>
+    <%= article.updated_at.strftime("%Y-%m-%d %H:%M") %>
   </p>
 
 </div>

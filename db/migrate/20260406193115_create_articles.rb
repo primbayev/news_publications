@@ -4,8 +4,8 @@ class CreateArticles < ActiveRecord::Migration[8.0]
       t.string :title, null: false
       t.string :text, null: false
       t.integer :status
-      t.references :author, null: false, foreign_key: { to_table: :users }, index: { name: "articles_to_author_index" }
-      t.references :moderator, foreign_key: { to_table: :users }, index: { name: "articles_to_moderator_index" }
+      t.references :user
+      t.string :comment
 
       t.timestamps
     end

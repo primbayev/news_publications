@@ -1,4 +1,6 @@
 class ArticlesController < ApplicationController
+  include Pundit::Authorization
+
   before_action :set_article, only: %i[ show edit update destroy ]
 
   # GET /articles or /articles.json
@@ -23,8 +25,7 @@ class ArticlesController < ApplicationController
 
   # POST /articles or /articles.json
   def create
-    @article = Article.new(article_params)
-    @article.author = current_user
+    @article = current_user.articles.build(article_params)
     authorize @article
 
     respond_to do |format|
@@ -43,7 +44,7 @@ class ArticlesController < ApplicationController
     authorize @article
 
     respond_to do |format|
-      if @article.update(article_params)
+      if @article.update(article_params_with_policy)
         format.html { redirect_to @article, notice: "Article was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @article }
       else
@@ -72,6 +73,10 @@ class ArticlesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def article_params
+      params.require(:article).permit([:text, :title])
+    end
+
+    def article_params_with_policy
       params.require(:article).permit(policy(@article).permitted_attributes)
     end
 end

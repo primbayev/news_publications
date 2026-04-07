@@ -29,3 +29,11 @@
 
 en:
   hello: "Hello world"
+  activerecord:
+    attributes:
+      article:
+        status: "Статус"        # Это будет использоваться для label
+        status_values:          # А это — для списка в select
+          pending: "На модерации"
+          denied: "Отклонено"
+          published: "Опубликовано"

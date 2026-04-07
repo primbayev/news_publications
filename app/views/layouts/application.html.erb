@@ -23,14 +23,28 @@
   </head>
 
   <body>
+    <header>
+      <nav>
+        <%= link_to "Home", root_path %>
+        <%= link_to "Log In", new_user_session_path unless current_user %>
+        <% if current_user and params[:controller] != "home" %>
+          <%= button_to(
+            "Log Out",
+            destroy_user_session_path,
+            method: :delete
+          ) %>
+          
+          <%= link_to "Users", all_users_path if policy(:user).index? %>
+        <% end %>
+
+        <% if current_user %>
+          <%= link_to "Мои Статьи", articles_path %>
+        <% end %>
+
+      </nav>
+    </header>
+
     <%= yield %>
-
-
-    <%= button_to(
-      "Log Out",
-      destroy_user_session_path,
-      method: :delete
-    ) %>
-
+    
   </body>
 </html>

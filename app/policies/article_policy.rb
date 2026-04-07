@@ -4,19 +4,19 @@ class ArticlePolicy < ApplicationPolicy
   end
 
   def show?
-    current_user.admin? || record.author == current_user || record.published?
+    current_user.admin? || record.user == current_user || record.published?
   end
 
   def edit?
-    current_user.admin? || (record.author == current_user && record.denied?) || (current_user.moderator? && record.pending?)
+    create? || (record.user == current_user && record.denied?) || (current_user.moderator? && !record.published?)
   end
 
   def create?
-    current_user.admin? || current_user.author?
+    current_user.author?
   end
 
   def update?
-    current_user.admin? || (record.author == current_user && record.denied?) || (current_user.moderator? && record.pending?)
+    edit?
   end
 
   def destroy?
@@ -25,11 +25,11 @@ class ArticlePolicy < ApplicationPolicy
 
   def permitted_attributes
     if current_user.moderator?
-      [:status]
+      [:status, :comment]
     elsif current_user.author?
       [:title, :text]
     else
-      [:title, :text, :status]
+      []
     end
   end
 
@@ -38,9 +38,9 @@ class ArticlePolicy < ApplicationPolicy
       if current_user.admin?
         scope.all
       elsif current_user.moderator?
-        scope.where(status: Article.statuses[:pending])
+        scope.where(status: [Article.statuses[:pending], Article.statuses[:denied]])
       else
-        scope.where(status: Article.statuses[:published]).or(scope.where(author: current_user))
+        scope.where(status: Article.statuses[:published]).or(scope.where(user: current_user))
       end.order(updated_at: :desc)
     end
   end

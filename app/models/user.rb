@@ -8,8 +8,7 @@ class User < ApplicationRecord
   enum :role, { author: 0, moderator: 1, admin: 2 }, default: :author
 
   has_many :sessions, dependent: :destroy
-  has_many :author_articles, class_name: "Article", foreign_key: "author_id"
-  has_many :moderator_articles, class_name: "Article", foreign_key: "moderator_id"
+  has_many :articles
 
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password, allow_nil: true, length: { minimum: 6 }

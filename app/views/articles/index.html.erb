@@ -2,11 +2,14 @@
 
 <% content_for :title, "Новости" %>
 
-<h1>Каталог новостей</h1>
+<h1>Доступные мне статьи</h1>
 
 <div id="articles">
   <% @articles.each do |article| %>
     <%= render article %>
+    <p>
+      <%= link_to "Редактировать Статью", edit_article_path(article) %>
+    </p>
     <p>
       <%= link_to "Показать эту статью", article %>
     </p>

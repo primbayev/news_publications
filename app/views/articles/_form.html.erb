@@ -21,13 +21,20 @@
     <%= form.text_field :text %>
   </div>
 
+  <% if current_user.moderator? %>
+    <div>
+      <%= form.label :status, style: "display: block" %>
+      <%= form.select :status, 
+      Article.statuses.keys.map { |status| [I18n.t("activerecord.attributes.article.status_values.#{status}"), status] } %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label "Комментарий Модератора", style: "display: block" %>
+    <%= form.text_field :comment %>
+  </div>
+
   <div>
     <%= form.submit %>
   </div>
 <% end %>
-
-<%= button_to(
-  "Отклонить",
-  destroy_user_session_path,
-  method: :delete
-) %>

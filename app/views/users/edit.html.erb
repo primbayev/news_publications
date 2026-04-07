@@ -1,0 +1,12 @@
+<% content_for :title, "Редактирование пользователя" %>
+
+<h1>Редактирование пользователя</h1>
+
+<%= render "form", user: @user %>
+
+<br>
+
+<div>
+  <%= link_to "Показать этого пользователя", show_user_path(@user) %> |
+  <%= link_to "Назад к пользователям", all_users_path %>
+</div>

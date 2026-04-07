@@ -1,0 +1,26 @@
+<div id="<%= dom_id article %>">
+  <p>
+    <strong>Загаловок:</strong>
+    <%= article.title %>
+  </p>
+
+  <p>
+    <strong>Текст:</strong>
+    <%= article.text %>
+  </p>
+
+  <p>
+    <strong>Статус:</strong>
+    <%= article.human_status %>
+  </p>
+
+  <p>
+    <strong>Автор: </strong>
+    <%= article.user.email %>
+  </p>
+
+  <p>
+    <strong>Дата публикации: </strong>
+    <%= article.updated_at.strftime("%Y-%m-%d %H:%M") %>
+  </p>
+</div>
