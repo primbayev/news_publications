@@ -25,7 +25,7 @@ gem "tzinfo-data"
 
 gem "devise", "~> 4.9.4"
 gem 'pundit', '~>2.4'
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
